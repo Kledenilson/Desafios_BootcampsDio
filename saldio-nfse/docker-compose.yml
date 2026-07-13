@@ -1,0 +1,25 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: saldio-nfse-app:latest
+    container_name: saldio_nfse_app
+    ports:
+      - "8000:8000"
+      - "5173:5173"
+    volumes:
+      - .:/app
+    environment:
+      - APP_ENV=local
+      - APP_KEY=base64:7K5vPZ5Mlh5N7Yf1S36K8R6m3K5C6b7M8L9v0V1Z2Y3=
+      - APP_DEBUG=true
+      - APP_URL=http://localhost:8000
+      - DB_CONNECTION=sqlite
+      - DB_DATABASE=/app/database/database.sqlite
+    networks:
+      - saldio-network
+
+networks:
+  saldio-network:
+    driver: bridge
