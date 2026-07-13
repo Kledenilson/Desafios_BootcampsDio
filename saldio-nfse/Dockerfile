@@ -20,13 +20,16 @@ WORKDIR /app
 # Copy application files
 COPY . .
 
-# Set permissions
-RUN mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache && \
+# Set permissions and script executable
+RUN chmod +x entrypoint.sh && \
+    mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache && \
     chmod -R 777 storage bootstrap/cache
 
 # Expose Octane port and Vite port
 EXPOSE 8000
 EXPOSE 5173
+
+ENTRYPOINT ["/app/entrypoint.sh"]
 
 # Start Octane with FrankenPHP
 CMD ["php", "artisan", "octane:start", "--server=frankenphp", "--host=0.0.0.0", "--port=8000", "--watch"]
